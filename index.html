@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Manu AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="side-top">
+        <a class="brand" href="#" aria-label="Manu AI accueil">
+          <span class="brand-mark">✦</span><span class="brand-name">Manu AI</span>
+        </a>
+        <button class="icon-btn sidebar-close" id="sidebarClose" title="Fermer le panneau">×</button>
+      </div>
+      <button class="new-chat" id="newChat"><span>＋</span> Nouveau chat</button>
+      <label class="search-wrap"><span>⌕</span><input id="searchChats" type="search" placeholder="Rechercher un chat"></label>
+      <div class="history-heading">RÉCENTS</div>
+      <nav class="chat-history" id="chatHistory" aria-label="Historique des conversations"></nav>
+      <div class="sidebar-bottom">
+        <div class="user-card">
+          <div class="avatar">E</div>
+          <div class="user-meta"><strong>Emanuel</strong><small>Manu AI personnel</small></div>
+          <button class="icon-btn" id="openSettingsFromSide" title="Paramètres">⚙</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn menu-btn" id="menuToggle" title="Afficher les conversations">☰</button>
+          <div class="mobile-brand"><span class="brand-mark">✦</span> Manu AI</div>
+          <span class="chat-title" id="currentTitle">Nouvelle conversation</span>
+        </div>
+        <div class="topbar-actions">
+          <span class="connection"><i></i><span id="connectionLabel">Prêt</span></span>
+          <button class="top-action" id="shareButton" title="Copier le lien de cette page">↗ <span>Partager</span></button>
+          <button class="icon-btn" id="openSettings" title="Paramètres">⚙</button>
+        </div>
+      </header>
+
+      <section class="conversation" id="conversation">
+        <div class="welcome" id="welcome">
+          <div class="welcome-icon">✦</div>
+          <p class="eyebrow">TON ASSISTANT PERSONNEL</p>
+          <h1>Bonjour Emanuel<span>.</span></h1>
+          <p class="welcome-sub">Je suis Manu AI. Qu'est-ce qu'on fait aujourd'hui ?</p>
+          <div class="suggestions">
+            <button class="suggestion" data-prompt="Aide-moi à organiser un nouveau projet."><span>✧</span><b>Organiser un projet</b><small>Structurer mes idées et mes étapes</small></button>
+            <button class="suggestion" data-prompt="Explique-moi un sujet de manière simple et détaillée."><span>⌘</span><b>Apprendre quelque chose</b><small>Comprendre un sujet pas à pas</small></button>
+            <button class="suggestion" data-prompt="Aide-moi à trouver des idées créatives."><span>✳</span><b>Trouver des idées</b><small>Explorer de nouvelles possibilités</small></button>
+          </div>
+        </div>
+        <div class="messages" id="messages" aria-live="polite"></div>
+      </section>
+
+      <footer class="composer-area">
+        <form class="composer" id="messageForm">
+          <textarea id="messageInput" rows="1" placeholder="Écris un message à Manu AI..." aria-label="Ton message"></textarea>
+          <div class="composer-bottom">
+            <span class="composer-hint">Manu AI peut parfois se tromper. Vérifie les informations importantes.</span>
+            <button class="send-btn" id="sendButton" type="submit" title="Envoyer" aria-label="Envoyer">↑</button>
+          </div>
+        </form>
+      </footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="settingsBackdrop" hidden>
+    <section class="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="modal-head"><div><p class="eyebrow">PERSONNALISATION</p><h2 id="settingsTitle">Paramètres</h2></div><button class="icon-btn" id="closeSettings" aria-label="Fermer">×</button></div>
+      <div class="settings-content">
+        <section class="setting-section">
+          <h3>Apparence</h3>
+          <p>Choisis l'apparence de ton espace.</p>
+          <div class="theme-options">
+            <button class="theme-option" data-theme="light"><span class="theme-preview light-preview"></span><b>Clair</b></button>
+            <button class="theme-option" data-theme="dark"><span class="theme-preview dark-preview"></span><b>Sombre</b></button>
+            <button class="theme-option" data-theme="system"><span class="theme-preview system-preview"></span><b>Système</b></button>
+          </div>
+        </section>
+        <section class="setting-section">
+          <h3>Conversation</h3>
+          <label class="toggle-row"><span><b>Enregistrer l'historique</b><small>Conserver les discussions sur cet appareil.</small></span><input id="saveHistory" type="checkbox" checked></label>
+          <label class="toggle-row"><span><b>Envoyer avec Entrée</b><small>Maj + Entrée pour faire un retour à la ligne.</small></span><input id="enterToSend" type="checkbox" checked></label>
+        </section>
+        <section class="setting-section" hidden>
+          <h3>Connexion n8n</h3>
+          <p>L'adresse du webhook est enregistrée uniquement dans ce navigateur.</p>
+          <label class="field-label" for="webhookUrl">Production Chat URL</label>
+          <input class="settings-input" id="webhookUrl" type="url" placeholder="https://...n8n.cloud/webhook/.../chat">
+          <small class="field-note">Colle l'URL de production du Chat Trigger en mode Embedded Chat. Ne partage pas cette URL publiquement si ton workflow n'est pas protégé.</small>
+          <button class="save-btn" id="saveWebhook">Enregistrer l'URL</button>
+          <p class="settings-status" id="settingsStatus"></p>
+        </section>
+        <section class="setting-section danger-zone">
+          <h3>Données locales</h3>
+          <button class="danger-btn" id="clearHistory">Supprimer toutes les conversations de cet appareil</button>
+        </section>
+      </div>
+      <div class="modal-foot"><span>Manu AI · Interface personnalisée</span><button class="save-btn" id="doneSettings">Terminé</button></div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
